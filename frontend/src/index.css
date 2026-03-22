@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-tinder-pink: #fd267a;
+  --color-tinder-red: #ff4458;
+  --color-tinder-orange: #ff6036;
+  --color-tinder-gold: #e5a83a;
+  --color-tinder-blue: #007bff;
+  --color-tinder-purple: #8b5cf6;
+  --color-tinder-green: #21d07c;
+  --color-dark: #111418;
+  --color-dark-card: #1a1d23;
+  --color-dark-border: #2a2d35;
+  --color-dark-text: #a0a4ab;
+  --color-neon-green: #00e676;
+  --color-neon-blue: #2979ff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #111418;
+  color: #d0d3d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── Dark mode global overrides ─────────────────── */
+html.dark .bg-white { background-color: #1a1d23 !important; }
+html.dark .bg-gray-50 { background-color: #13161a !important; }
+html.dark .bg-gray-100 { background-color: #1e2127 !important; }
+html.dark .bg-\[\#f0f2f4\] { background-color: #111418 !important; }
+
+html.dark .text-gray-900 { color: #e8eaed !important; }
+html.dark .text-gray-800 { color: #d0d3d8 !important; }
+html.dark .text-gray-700 { color: #b0b4bb !important; }
+html.dark .text-gray-600 { color: #9ca0a8 !important; }
+html.dark .text-gray-500 { color: #868a92 !important; }
+html.dark .text-gray-400 { color: #6b7080 !important; }
+html.dark .text-gray-300 { color: #555962 !important; }
+
+html.dark .border-gray-100 { border-color: #2a2d35 !important; }
+html.dark .border-gray-200 { border-color: #2a2d35 !important; }
+html.dark .border-t { border-color: #2a2d35 !important; }
+
+html.dark .bg-pink-50 { background-color: #2d1a24 !important; }
+html.dark .bg-green-50 { background-color: #1a2d20 !important; }
+html.dark .bg-blue-50 { background-color: #1a1f2d !important; }
+html.dark .bg-red-50 { background-color: #2d1a1a !important; }
+html.dark .bg-amber-50 { background-color: #2d2a1a !important; }
+html.dark .bg-yellow-50 { background-color: #2d2a1a !important; }
+html.dark .bg-purple-50 { background-color: #231a2d !important; }
+
+html.dark .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.3) !important; }
+html.dark .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.4) !important; }
+html.dark .shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.4) !important; }
+html.dark .shadow-xl { box-shadow: 0 20px 25px rgba(0,0,0,0.5) !important; }
+
+html.dark input, html.dark textarea, html.dark select {
+  background-color: #1e2127 !important;
+  border-color: #2a2d35 !important;
+  color: #d0d3d8 !important;
+}
+html.dark input::placeholder, html.dark textarea::placeholder {
+  color: #555962 !important;
+}
+html.dark input:focus, html.dark textarea:focus, html.dark select:focus {
+  border-color: #fd267a !important;
+}
+
+/* ── Custom scrollbar ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3a3d45;
+}
+
+/* ── Bounce-in animation for match popup ────────── */
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+/* ── Shimmer loading effect ─────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Pulse glow for like/match ──────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(253, 38, 122, 0.4); }
+  50% { box-shadow: 0 0 20px 10px rgba(253, 38, 122, 0.1); }
+}
+.pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* ── Tinder gradient text ───────────────────────── */
+.tinder-gradient-text {
+  background: linear-gradient(135deg, #fd267a, #ff6036);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Hide scrollbar for horizontal scroll ───────── */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Floating orb animations for dashboard bg ───── */
+@keyframes float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.1); }
+  50% { transform: translate(-20px, -80px) scale(0.9); }
+  75% { transform: translate(40px, -30px) scale(1.05); }
+}
+@keyframes float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-40px, 30px) scale(1.15); }
+  50% { transform: translate(30px, 60px) scale(0.85); }
+  75% { transform: translate(-20px, 20px) scale(1.1); }
+}
+@keyframes float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -30px) scale(1.2); }
+  66% { transform: translate(-40px, 40px) scale(0.9); }
+}
+@keyframes float-4 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, -50px) rotate(180deg); }
+}
+.animate-float-1 { animation: float-1 20s ease-in-out infinite; }
+.animate-float-2 { animation: float-2 25s ease-in-out infinite; }
+.animate-float-3 { animation: float-3 18s ease-in-out infinite; }
+.animate-float-4 { animation: float-4 22s ease-in-out infinite; }
+
+/* ── Particle dots animation ────────────────────── */
+@keyframes particle-rise {
+  0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+  10% { opacity: 1; transform: translateY(-10vh) translateX(5px) scale(1); }
+  50% { opacity: 0.6; transform: translateY(-50vh) translateX(-10px) scale(0.8); }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(-110vh) translateX(8px) scale(0); opacity: 0; }
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-rise linear infinite;
+}
+
+/* ── Floating hearts animation ──────────────────── */
+@keyframes heart-float {
+  0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0); opacity: 0; }
+  5% { opacity: 1; transform: translateY(-5vh) scale(1) rotate(-5deg); }
+  25% { transform: translateY(-25vh) translateX(var(--drift, 20px)) rotate(10deg) scale(1.1); }
+  50% { transform: translateY(-50vh) translateX(calc(var(--drift, 20px) * -0.5)) rotate(-8deg) scale(0.9); }
+  75% { transform: translateY(-75vh) translateX(var(--drift, 20px)) rotate(5deg) scale(1); opacity: 0.4; }
+  100% { transform: translateY(-110vh) translateX(0) rotate(-10deg) scale(0.6); opacity: 0; }
+}
+.heart-float {
+  position: absolute;
+  pointer-events: none;
+  animation: heart-float ease-in-out infinite;
+}
+
+/* ── Glassmorphism utility ──────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+html.dark .glass {
+  background: rgba(26, 29, 35, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Card glow effect ───────────────────────────── */
+.card-glow {
+  box-shadow:
+    0 0 40px rgba(253, 38, 122, 0.08),
+    0 0 80px rgba(255, 96, 54, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.08);
+}
+html.dark .card-glow {
+  box-shadow:
+    0 0 40px rgba(253, 38, 122, 0.12),
+    0 0 80px rgba(255, 96, 54, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Parallax container ─────────────────────────── */
+.parallax-card {
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
