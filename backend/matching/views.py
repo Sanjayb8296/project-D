@@ -6,8 +6,8 @@ from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from django.contrib.auth.models import User
 from django.db.models import Q
-from .models import Swipe, Match, Report
-from .serializers import SwipeSerializer, MatchSerializer
+from .models import Swipe, Match, Report, DateRequest
+from .serializers import SwipeSerializer, MatchSerializer, DateRequestSerializer
 from accounts.serializers import ProfileSerializer
 from accounts.models import Profile
 
@@ -26,6 +26,16 @@ class DiscoverView(APIView):
             user_id__in=swiped_user_ids
         ).select_related('user')
 
+        # Gender filtering: males see females, females see males
+        try:
+            user_gender = request.user.profile.gender
+            if user_gender == 'male':
+                profiles = profiles.filter(gender='female')
+            elif user_gender == 'female':
+                profiles = profiles.filter(gender='male')
+        except Profile.DoesNotExist:
+            pass
+
         profiles = profiles.order_by('?')[:50]
         serializer = ProfileSerializer(profiles, many=True)
         return Response(serializer.data)
@@ -38,8 +48,19 @@ class AllProfilesView(APIView):
     def get(self, request):
         profiles = Profile.objects.exclude(
             user=request.user
-        ).select_related('user').order_by('-created_at')
+        ).select_related('user')
 
+        # Gender filtering: males see females, females see males
+        try:
+            user_gender = request.user.profile.gender
+            if user_gender == 'male':
+                profiles = profiles.filter(gender='female')
+            elif user_gender == 'female':
+                profiles = profiles.filter(gender='male')
+        except Profile.DoesNotExist:
+            pass
+
+        profiles = profiles.order_by('-created_at')
         serializer = ProfileSerializer(profiles, many=True)
         return Response(serializer.data)
 
@@ -274,3 +295,58 @@ class ToggleIncognitoView(APIView):
             return Response({'is_incognito': profile.is_incognito})
         except Exception:
             return Response({'detail': 'Profile not found'}, status=status.HTTP_404_NOT_FOUND)
+
+
+class DateRequestListCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, match_id):
+        try:
+            match = Match.objects.get(
+                Q(id=match_id),
+                Q(user1=request.user) | Q(user2=request.user)
+            )
+        except Match.DoesNotExist:
+            return Response({'detail': 'Match not found'}, status=status.HTTP_404_NOT_FOUND)
+
+        date_requests = DateRequest.objects.filter(match=match)
+        serializer = DateRequestSerializer(date_requests, many=True)
+        return Response(serializer.data)
+
+    def post(self, request, match_id):
+        try:
+            match = Match.objects.get(
+                Q(id=match_id),
+                Q(user1=request.user) | Q(user2=request.user)
+            )
+        except Match.DoesNotExist:
+            return Response({'detail': 'Match not found'}, status=status.HTTP_404_NOT_FOUND)
+
+        serializer = DateRequestSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save(requester=request.user, match=match)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class DateRequestUpdateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def patch(self, request, date_id):
+        try:
+            date_req = DateRequest.objects.select_related('match').get(id=date_id)
+        except DateRequest.DoesNotExist:
+            return Response({'detail': 'Date request not found'}, status=status.HTTP_404_NOT_FOUND)
+
+        match = date_req.match
+        if request.user.id not in (match.user1_id, match.user2_id):
+            return Response({'detail': 'Not authorized'}, status=status.HTTP_403_FORBIDDEN)
+
+        new_status = request.data.get('status')
+        if new_status not in ('accepted', 'declined'):
+            return Response({'detail': 'Invalid status'}, status=status.HTTP_400_BAD_REQUEST)
+
+        date_req.status = new_status
+        date_req.save()
+        serializer = DateRequestSerializer(date_req)
+        return Response(serializer.data)

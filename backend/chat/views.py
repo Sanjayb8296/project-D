@@ -120,10 +120,11 @@ class MessageListCreateView(APIView):
         if serializer.is_valid():
             serializer.save(sender=request.user, match=match)
 
-            # If the other user is a dummy, trigger AI auto-reply
+            # If the other user is a dummy, trigger AI auto-reply (only for text messages)
             other_user = match.user2 if match.user1_id == request.user.id else match.user1
+            msg_type = serializer.validated_data.get('message_type', 'text')
             groq_key = settings.GROQ_API_KEY
-            if hasattr(other_user, 'profile') and other_user.profile.is_dummy and groq_key:
+            if msg_type == 'text' and hasattr(other_user, 'profile') and other_user.profile.is_dummy and groq_key:
                 print(f"[Groq AI] Triggering reply from {other_user.profile.name}...")
                 thread = threading.Thread(
                     target=generate_dummy_reply,

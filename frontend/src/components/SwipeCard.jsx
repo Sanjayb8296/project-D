@@ -32,7 +32,7 @@ export default function SwipeCard({ profile, onSwipe, isTop }) {
 
   if (!isTop) {
     return (
-      <div className="absolute inset-0 rounded-xl overflow-hidden" style={{ transform: 'scale(0.95) translateY(12px)' }}>
+      <div className="absolute inset-0 rounded-xl overflow-hidden z-0" style={{ transform: 'scale(0.95) translateY(12px)' }}>
         <img src={photos[0]} alt={profile.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/20" />
       </div>
@@ -41,7 +41,7 @@ export default function SwipeCard({ profile, onSwipe, isTop }) {
 
   return (
     <motion.div
-      className="absolute inset-0 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing select-none bg-gray-200"
+      className="absolute inset-0 rounded-xl overflow-hidden cursor-grab active:cursor-grabbing select-none bg-gray-200 z-10"
       style={{ x, rotate }}
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}

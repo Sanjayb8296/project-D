@@ -144,7 +144,7 @@ export default function Welcome() {
         <nav className="flex items-center justify-between px-6 md:px-10 py-4">
           <div className="flex items-center gap-2">
             <img src="/images/tinder-flame.svg" alt="" className="w-7 h-7" />
-            <span className="text-white text-xl font-bold tracking-tight">tinder</span>
+            <span className="text-white text-xl font-bold tracking-tight">FlameMatch</span>
           </div>
           <div className="flex items-center gap-3">
             <Link to="/login" className="text-white text-sm font-semibold hover:opacity-80 transition px-4 py-2">

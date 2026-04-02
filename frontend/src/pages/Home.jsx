@@ -335,7 +335,7 @@ export default function Home() {
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full" />
                 <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-white/10 rounded-full" />
                 <FaCrown className="text-white/90 mx-auto mb-2" size={32} />
-                <h2 className="text-white text-xl font-black">Get Tinder Gold</h2>
+                <h2 className="text-white text-xl font-black">Get FlameMatch Gold</h2>
                 <p className="text-white/80 text-xs mt-1">Unlock the full experience</p>
               </div>
               <div className="p-5">

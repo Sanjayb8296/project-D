@@ -40,7 +40,7 @@ export default function Register() {
         <div className="absolute -bottom-32 -left-32 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl" />
         <div className="relative z-10 flex flex-col items-center justify-center w-full p-12 text-white">
           <img src="/images/tinder-flame.svg" alt="" className="w-20 h-20 brightness-0 invert mb-6" />
-          <h1 className="text-5xl font-black tracking-tight mb-4">tinder</h1>
+          <h1 className="text-5xl font-black tracking-tight mb-4">FlameMatch</h1>
           <p className="text-xl font-light text-white/80 text-center max-w-sm">Start something new</p>
           <div className="mt-12 grid grid-cols-3 gap-6 text-center">
             <div><p className="text-3xl font-black">10k+</p><p className="text-white/60 text-sm">Active Users</p></div>
@@ -56,7 +56,7 @@ export default function Register() {
         <div className="w-full max-w-md relative z-10">
           <div className="lg:hidden text-center mb-8">
             <img src="/images/tinder-flame.svg" alt="" className="w-14 h-14 mx-auto mb-3" />
-            <h1 className="text-3xl font-black tinder-gradient-text">tinder</h1>
+            <h1 className="text-3xl font-black tinder-gradient-text">FlameMatch</h1>
           </div>
 
           <div className="mb-8">

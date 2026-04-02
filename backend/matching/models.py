@@ -53,3 +53,24 @@ class Report(models.Model):
 
     def __str__(self):
         return f"{self.reporter.username} reported {self.reported_user.username}: {self.reason}"
+
+
+class DateRequest(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('accepted', 'Accepted'),
+        ('declined', 'Declined'),
+    ]
+
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name='date_requests')
+    requester = models.ForeignKey(User, on_delete=models.CASCADE, related_name='date_requests_sent')
+    proposed_datetime = models.DateTimeField()
+    location = models.CharField(max_length=255, blank=True, default='')
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"Date request from {self.requester.username} for {self.proposed_datetime}"

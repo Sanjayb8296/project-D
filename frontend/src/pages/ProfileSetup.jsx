@@ -28,7 +28,7 @@ const STEPS = [
   { title: 'Basic Info', subtitle: 'Tell us about yourself' },
   { title: 'Profile Details', subtitle: 'Show your personality' },
   { title: 'Social & Preferences', subtitle: 'Connect & discover' },
-  { title: 'Your Photos', subtitle: 'Add at least 3 photos' },
+  { title: 'Your Photos', subtitle: 'Add at least 1 photo' },
 ];
 
 export default function ProfileSetup() {
@@ -116,7 +116,7 @@ export default function ProfileSetup() {
       if (!gender) { setError('Please select your gender'); return false; }
     }
     if (step === 3) {
-      if (photoUrls.length < 3) { setError('Please add at least 3 photos'); return false; }
+      if (photoUrls.length < 1) { setError('Please add at least 1 photo'); return false; }
     }
     return true;
   };
@@ -371,7 +371,7 @@ export default function ProfileSetup() {
                                   MAIN
                                 </div>
                               )}
-                              {i < 3 && (
+                              {i < 1 && (
                                 <div className="absolute top-1.5 left-1.5">
                                   <div className="w-4 h-4 rounded-full bg-tinder-green flex items-center justify-center">
                                     <FaCheck size={7} className="text-white" />
@@ -384,7 +384,7 @@ export default function ProfileSetup() {
                               onClick={() => fileInputRef.current?.click()}>
                               <FaPlus size={16} />
                               <span className="text-[9px] mt-1 font-medium">
-                                {i < 3 ? 'Required' : 'Optional'}
+                                {i < 1 ? 'Required' : 'Optional'}
                               </span>
                             </div>
                           )}
@@ -416,11 +416,11 @@ export default function ProfileSetup() {
                   </div>
 
                   <div className={`rounded-xl p-3 text-xs font-medium ${
-                    photoUrls.length >= 3 ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600'
+                    photoUrls.length >= 1 ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600'
                   }`}>
-                    {photoUrls.length >= 3
-                      ? `✓ ${photoUrls.length} photos added — looking great!`
-                      : `⚠ Add ${3 - photoUrls.length} more photo${3 - photoUrls.length > 1 ? 's' : ''} (minimum 3 required)`
+                    {photoUrls.length >= 1
+                      ? `✓ ${photoUrls.length} photo${photoUrls.length > 1 ? 's' : ''} added — looking great!`
+                      : `⚠ Add at least 1 photo to continue`
                     }
                   </div>
                 </div>

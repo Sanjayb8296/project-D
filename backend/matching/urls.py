@@ -2,6 +2,7 @@ from django.urls import path
 from .views import (
     DiscoverView, AllProfilesView, SwipeView, UndoSwipeView, MatchListView,
     LikedUsersView, SwipeStatsView, ReportUserView, ToggleIncognitoView,
+    DateRequestListCreateView, DateRequestUpdateView,
 )
 
 urlpatterns = [
@@ -14,4 +15,6 @@ urlpatterns = [
     path('stats/', SwipeStatsView.as_view(), name='stats'),
     path('report/', ReportUserView.as_view(), name='report'),
     path('incognito/', ToggleIncognitoView.as_view(), name='incognito'),
+    path('matches/<int:match_id>/dates/', DateRequestListCreateView.as_view(), name='date-requests'),
+    path('dates/<int:date_id>/update/', DateRequestUpdateView.as_view(), name='date-request-update'),
 ]

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Swipe, Match
+from .models import Swipe, Match, DateRequest
 from accounts.serializers import ProfileSerializer
 
 
@@ -29,3 +29,18 @@ class MatchSerializer(serializers.ModelSerializer):
             return ProfileSerializer(profile).data
         except Exception:
             return None
+
+
+class DateRequestSerializer(serializers.ModelSerializer):
+    requester_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = DateRequest
+        fields = ('id', 'match', 'requester', 'requester_name', 'proposed_datetime', 'location', 'status', 'created_at')
+        read_only_fields = ('requester', 'match', 'created_at', 'status')
+
+    def get_requester_name(self, obj):
+        try:
+            return obj.requester.profile.name
+        except Exception:
+            return obj.requester.username

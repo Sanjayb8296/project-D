@@ -16,7 +16,7 @@ const plans = [
     ],
   },
   {
-    name: 'Tinder Gold', price: '₹999', priceLabel: '₹999', period: '/mo', color: 'bg-gradient-to-r from-tinder-gold to-yellow-500', popular: true, planKey: 'gold',
+    name: 'FlameMatch Gold', price: '₹999', priceLabel: '₹999', period: '/mo', color: 'bg-gradient-to-r from-tinder-gold to-yellow-500', popular: true, planKey: 'gold',
     features: [
       { text: 'Unlimited swipes', ok: true },
       { text: '5 Super Likes per day', ok: true },
@@ -28,7 +28,7 @@ const plans = [
     ],
   },
   {
-    name: 'Tinder Platinum', price: '₹1499', priceLabel: '₹1499', period: '/mo', color: 'bg-gradient-to-r from-tinder-pink to-tinder-orange', planKey: 'platinum',
+    name: 'FlameMatch Platinum', price: '₹1499', priceLabel: '₹1499', period: '/mo', color: 'bg-gradient-to-r from-tinder-pink to-tinder-orange', planKey: 'platinum',
     features: [
       { text: 'Unlimited swipes', ok: true },
       { text: 'Unlimited Super Likes', ok: true },
@@ -54,7 +54,7 @@ export default function Premium() {
           <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-tinder-gold to-yellow-500 rounded-2xl mb-3">
             <FaCrown className="text-white text-2xl" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">Get Tinder Gold</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-1">Get FlameMatch Gold</h1>
           <p className="text-gray-400 text-sm">Unlock premium features</p>
         </div>
 

@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { FaFire, FaHeart, FaComments, FaUser, FaMoon, FaSun } from 'react-icons/fa';
+import { FaFire, FaHeart, FaComments, FaUser, FaMoon, FaSun, FaCrown } from 'react-icons/fa';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -18,6 +18,7 @@ export default function Navbar() {
     { path: '/', icon: FaFire, label: 'Discover' },
     { path: '/liked', icon: FaHeart, label: 'Likes' },
     { path: '/matches', icon: FaComments, label: 'Chat' },
+    { path: '/premium', icon: FaCrown, label: 'Premium' },
     { path: '/profile', icon: FaUser, label: 'Profile' },
   ];
 
@@ -28,15 +29,17 @@ export default function Navbar() {
         <div className="max-w-5xl mx-auto flex items-center justify-between h-14 px-6">
           <Link to="/" className="flex items-center gap-2">
             <img src="/images/tinder-flame.svg" alt="" className="w-8 h-8" />
-            <span className="text-xl font-extrabold tinder-gradient-text">tinder</span>
+            <span className="text-xl font-extrabold tinder-gradient-text">FlameMatch</span>
           </Link>
 
           <div className="flex items-center gap-8">
             {navItems.map(({ path, icon: Icon, label }) => {
               const isActive = location.pathname === path;
+              const isPremium = path === '/premium';
               return (
                 <Link key={path} to={path}
                   className={`relative flex items-center justify-center w-10 h-10 rounded-full transition-colors ${
+                    isPremium ? 'text-yellow-500 hover:text-yellow-600' :
                     isActive ? 'text-tinder-pink' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
                   }`}
                   title={label}>

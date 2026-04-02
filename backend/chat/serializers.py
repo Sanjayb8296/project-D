@@ -7,7 +7,7 @@ class MessageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Message
-        fields = ('id', 'match', 'sender', 'sender_name', 'content', 'is_read', 'created_at')
+        fields = ('id', 'match', 'sender', 'sender_name', 'content', 'message_type', 'image_url', 'latitude', 'longitude', 'is_read', 'created_at')
         read_only_fields = ('sender', 'match', 'is_read', 'created_at')
 
     def get_sender_name(self, obj):
